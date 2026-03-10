@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+credentials.json
+inbox/*.mp4
+inbox/processed/
+output/*.srt
+*.log

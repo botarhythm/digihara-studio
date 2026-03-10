@@ -1,0 +1,91 @@
+{
+  "_meta": {
+    "name": "デジタル原っぱ大学 固有名詞・誤認識辞書",
+    "version": "1.0.0",
+    "updated": "2026-03-10",
+    "description": "YouTube自動字幕のクリーニングに使用する変換ルール。fromがYouTube誤認識、toが正しい表記。",
+    "usage": "clean_srt.ts で import して使用。category で処理の優先順位を制御。"
+  },
+  "rules": [
+    {
+      "category": "member_name",
+      "note": "メンバー名・ニックネームの誤認識補正",
+      "entries": [
+        { "from": "スカちゃん",     "to": "塚ちゃん",     "match": "exact" },
+        { "from": "もっちゃい",     "to": "もっちゃん",   "match": "exact" },
+        { "from": "かずさん",       "to": "かおるさん",   "match": "exact" },
+        { "from": "ゴミさん",       "to": "こみさん",     "match": "exact" },
+        { "from": "塚長",           "to": "ガクチョ（学長）", "match": "exact" },
+        { "from": "ガクちょう",     "to": "ガクチョ（学長）", "match": "exact" }
+      ]
+    },
+    {
+      "category": "platform",
+      "note": "プラットフォーム・サービス名の誤認識補正",
+      "entries": [
+        { "from": "disccord",       "to": "Discord",      "match": "case_insensitive" },
+        { "from": "Disccord",       "to": "Discord",      "match": "exact" },
+        { "from": "ディスコード",    "to": "Discord",      "match": "exact" },
+        { "from": "アンチグラビティ", "to": "Antigravity", "match": "exact" },
+        { "from": "アンチングラビティ", "to": "Antigravity", "match": "exact" },
+        { "from": "チャットGBT",    "to": "ChatGPT",      "match": "exact" },
+        { "from": "チャット GPT",   "to": "ChatGPT",      "match": "exact" },
+        { "from": "ジェメニ",       "to": "Gemini",       "match": "exact" },
+        { "from": "ジェニー",       "to": "Gemini",       "match": "exact" },
+        { "from": "コデックス",     "to": "Codex",        "match": "exact" },
+        { "from": "クロードコード", "to": "Claude Code",  "match": "exact" },
+        { "from": "アンソロピック", "to": "Anthropic",    "match": "exact" },
+        { "from": "Messengercoms",  "to": "Messenger（Windows版）", "match": "exact" }
+      ]
+    },
+    {
+      "category": "tech_term",
+      "note": "技術用語・略語の誤認識補正",
+      "entries": [
+        { "from": "ラグ",           "to": "RAG",          "match": "word_boundary",
+          "note": "単語境界で判定。「ラグが」「ラグを」等に対応" },
+        { "from": "ぼっち",         "to": "Botchy",       "match": "word_boundary" },
+        { "from": "ぼち",           "to": "Botchy",       "match": "word_boundary" },
+        { "from": "ぼっちー",       "to": "Botchy",       "match": "exact" },
+        { "from": "ボッチー",       "to": "Botchy",       "match": "exact" },
+        { "from": "クーロン",       "to": "cron（定期実行）", "match": "word_boundary" },
+        { "from": "クロン",         "to": "cron（定期実行）", "match": "word_boundary" },
+        { "from": "エートゥーエー", "to": "A2A（AI to AI）", "match": "exact" },
+        { "from": "AtoA",           "to": "A2A（AI to AI）", "match": "exact" },
+        { "from": "A to A",         "to": "A2A（AI to AI）", "match": "exact" },
+        { "from": "ハルシネーション", "to": "ハルシネーション（幻覚）", "match": "exact" },
+        { "from": "オープンクロー",  "to": "Open Crew（オープンクルー）", "match": "word_boundary" },
+        { "from": "バイブコーディング", "to": "Vibe Coding（バイブコーディング）", "match": "exact" }
+      ]
+    },
+    {
+      "category": "noise",
+      "note": "ノイズ・音声認識エラー・システム音の補正",
+      "entries": [
+        { "from": "ピット。",       "to": "（ビープ音）", "match": "exact" },
+        { "from": "録終理。",       "to": "（録画終了）", "match": "exact" },
+        { "from": "可愛い8時8時に", "to": "",            "match": "exact", "note": "クロン起動メッセージの誤認識" }
+      ]
+    },
+    {
+      "category": "filler",
+      "note": "フィラー・重複発話の除去ルール（正規表現）",
+      "entries": [
+        { "pattern": "うん。(\\s*うん。){2,}", "to": "",    "match": "regex" },
+        { "pattern": "^うん。\\s*うん。$",     "to": "",    "match": "regex" },
+        { "pattern": "^(はい。\\s*){2,}$",     "to": "",    "match": "regex" },
+        { "pattern": "いい、いい、いい。",      "to": "",    "match": "regex" }
+      ]
+    }
+  ],
+  "members": {
+    "note": "メンバー一覧。字幕内の話者識別に使用（将来的にVTT speaker labelにも対応予定）",
+    "list": [
+      { "id": "motchan",   "display": "もっちゃん",   "role": "運営・Tech Lead" },
+      { "id": "tsukachan", "display": "塚ちゃん",     "role": "運営・ガクチョ" },
+      { "id": "kaoru",     "display": "かおるさん",   "role": "メンバー" },
+      { "id": "izumi",     "display": "泉さん",       "role": "メンバー（CB2）" },
+      { "id": "toshitan",  "display": "としたん",     "role": "メンバー" }
+    ]
+  }
+}

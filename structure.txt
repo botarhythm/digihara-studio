@@ -1,0 +1,18 @@
+C:\Users\seamo\Documents\gemini\digihara-studio\
+├── AGENTS.md                    ← Antigravityへの指示書（最重要）
+├── harappa-pipeline\
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── dict\
+│   │   └── harappa.json         ← 既存（コピーしてくる）
+│   ├── inbox\                   ← OBSからの手動コピー先（監視対象）
+│   │   └── .gitkeep
+│   ├── output\                  ← クリーニング済みSRT出力先
+│   │   └── .gitkeep
+│   └── src\
+│       ├── index.ts             ← エントリーポイント（watch起動）
+│       ├── watch.ts             ← chokidarでinboxを監視
+│       ├── upload.ts            ← gws: YouTubeアップロード
+│       ├── captions.ts          ← gws: 字幕ポーリング・DL・アップロード
+│       ├── clean.ts             ← harappa.jsonでSRTクリーニング
+│       └── notify.ts            ← Discord Webhook通知
